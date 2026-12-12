@@ -93,7 +93,12 @@ function ServiceCarousel({ children, count }: { children: React.ReactNode[]; cou
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 export function Services({ data }: { data?: any[] }) {
-  const services = (data || []).filter((s: any) => s.status !== 'archived');
+  const services = (data?.length ? data : [
+    { _id: 'graphic', title: 'Graphic Design & Video', icon: 'Palette', skills: ['Flyer Design', 'Social Media Posts', 'Logo Design', 'Video Editing', 'Banners', 'Cutouts'] },
+    { _id: 'web', title: 'Web Design & Dev', icon: 'Code2', skills: ['Responsive Websites', 'E-Commerce', 'Full-Stack Development'] },
+    { _id: 'uiux', title: 'UI/UX Design', icon: 'Layout', skills: ['Mobile App Design', 'Wireframing', 'Prototyping', 'Design Systems'] },
+    { _id: 'pencil', title: 'Pencil Art', icon: 'PenTool', skills: ['Portrait Drawings', 'Realistic Sketches', 'Concept Art'] },
+  ]).filter((s: any) => s.status !== 'archived').slice(0, 4);
 
   const containerVariants = {
     hidden: { opacity: 0 },

@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Mail } from 'lucide-react';
 import { MagneticButton } from './ui/MagneticButton';
-import { GlassCard } from './ui/GlassCard';
+import { AtmosphericScene } from './AtmosphericScene';
 
 export function Hero({ data }: { data?: any }) {
   const scrollToSection = (id: string) => {
@@ -23,24 +23,8 @@ export function Hero({ data }: { data?: any }) {
       id="home"
       className="relative min-h-[100dvh] flex items-center pt-20 pb-12 overflow-hidden"
     >
-      {/* Floating 3D-ish Background Elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        <motion.div
-          animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-[20%] right-[10%] w-64 h-64 border border-white/5 rounded-3xl bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm transform rotate-12"
-        />
-        <motion.div
-          animate={{ y: [0, 30, 0], rotate: [0, -10, 0] }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 1,
-          }}
-          className="absolute bottom-[20%] left-[5%] w-48 h-48 border border-neon-blue/20 rounded-full bg-gradient-to-tr from-neon-blue/5 to-transparent backdrop-blur-md"
-        />
-      </div>
+      <AtmosphericScene />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(225,6,0,0.12),transparent_25%),linear-gradient(90deg,#050505_0%,rgba(5,5,5,0.82)_48%,rgba(5,5,5,0.18)_100%)]" />
 
       <div className="container mx-auto px-5 md:px-12 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-20">
@@ -50,8 +34,8 @@ export function Hero({ data }: { data?: any }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border-neon-purple/30 mb-5 md:mb-8">
-                <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-neon-purple animate-pulse shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#292929] bg-[#101010]/70 backdrop-blur-md mb-5 md:mb-8">
+                <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#ff2525] animate-pulse shadow-[0_0_10px_rgba(255,37,37,0.8)]" />
                 <span className="text-xs md:text-sm font-medium text-white/80">
                   Available for new projects
                 </span>
@@ -64,9 +48,12 @@ export function Hero({ data }: { data?: any }) {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-[1.1] tracking-tight mb-4 md:mb-6"
             >
-              {data?.title || 'Designing Experiences.'} <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-neon-cyan to-white">
-                {data?.subtitle || 'Building Digital Excellence.'}
+              HELLO <br />
+              <span className="text-[#f5f5f5]">I&apos;M </span>
+              <span className="text-[#e10600]">NADEESHA</span>
+              <br />
+              <span className="block mt-3 text-base font-medium uppercase tracking-[0.22em] text-[#b5b5b5] sm:text-xl md:text-2xl">
+                Graphic Designer &amp; Developer
               </span>
             </motion.h1>
 
@@ -76,7 +63,7 @@ export function Hero({ data }: { data?: any }) {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-base md:text-xl text-white/60 max-w-2xl mb-8 md:mb-10 leading-relaxed text-justify"
             >
-              {data?.bio || "I bridge the gap between aesthetics and engineering."}
+              {data?.bio || "I design and develop modern digital experiences that combine creativity, functionality, and user-centered design. From branding and graphic design to full-stack web development and UI/UX solutions, I transform ideas into impactful digital products."}
             </motion.p>
 
             <motion.div
@@ -86,10 +73,10 @@ export function Hero({ data }: { data?: any }) {
               className="flex flex-wrap items-center gap-4"
             >
               <MagneticButton
-                color="blue"
+                color="cyan"
                 onClick={() => scrollToSection('#portfolio')}
               >
-                {data?.ctaText || 'View Portfolio'} <ArrowRight size={18} />
+                {data?.ctaText || 'View My Work'} <ArrowRight size={18} />
               </MagneticButton>
 
               {data?.resumeUrl && (
@@ -102,7 +89,7 @@ export function Hero({ data }: { data?: any }) {
 
               <MagneticButton
                 variant="outline"
-                color="cyan"
+                color="blue"
                 onClick={() => scrollToSection('#contact')}
               >
                 {data?.ctaSecondaryText || 'Contact Me'} <Mail size={18} />
@@ -133,32 +120,6 @@ export function Hero({ data }: { data?: any }) {
           )}
         </div>
 
-        {/* Quick Stats Cards */}
-        {data?.stats && data.stats.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20"
-          >
-            {data.stats.map((stat: any, index: number) => (
-              <GlassCard
-                key={index}
-                className="p-6 text-center"
-                hoverEffect
-                glowColor="blue"
-              >
-                <div className="text-3xl md:text-4xl font-display font-bold text-white mb-1">
-                  {stat.value}
-                  {stat.suffix}
-                </div>
-                <div className="text-sm text-white/50 uppercase tracking-wider">
-                  {stat.label}
-                </div>
-              </GlassCard>
-            ))}
-          </motion.div>
-        )}
       </div>
     </section>
   );

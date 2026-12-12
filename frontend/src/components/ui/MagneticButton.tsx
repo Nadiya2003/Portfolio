@@ -39,10 +39,10 @@ export function MagneticButton({
 
   const variants = {
     primary: {
-      blue: 'bg-neon-blue text-white hover:bg-blue-600 shadow-[0_0_20px_rgba(59,130,246,0.3)]',
+      blue: 'bg-neon-blue text-white hover:bg-[#ff2525] shadow-[0_0_20px_rgba(225,6,0,0.3)]',
       purple:
-        'bg-neon-purple text-white hover:bg-purple-600 shadow-[0_0_20px_rgba(168,85,247,0.3)]',
-      cyan: 'bg-neon-cyan text-dark-900 hover:bg-cyan-500 shadow-[0_0_20px_rgba(34,211,238,0.3)]',
+        'bg-neon-purple text-white hover:bg-[#690909] shadow-[0_0_20px_rgba(105,9,9,0.3)]',
+      cyan: 'bg-neon-cyan text-white hover:bg-[#ff2525] shadow-[0_0_20px_rgba(255,37,37,0.3)]',
     },
     secondary: {
       blue: 'bg-dark-800 text-white border border-white/10 hover:border-neon-blue/50 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)]',

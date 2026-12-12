@@ -8,9 +8,7 @@ import { twMerge } from 'tailwind-merge';
 const NAV_LINKS = [
   { name: 'Home',      href: '#home',      Icon: Home },
   { name: 'About',     href: '#about',     Icon: User },
-  { name: 'Services',  href: '#services',  Icon: Briefcase },
   { name: 'Portfolio', href: '#portfolio', Icon: Grid },
-  { name: 'Skills',    href: '#skills',    Icon: Zap },
   { name: 'Contact',   href: '#contact',   Icon: Mail },
 ];
 
@@ -75,11 +73,11 @@ export function Navigation({ settings }: { settings?: any }) {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={settings.logo} alt="Logo" className="w-8 h-8 rounded-lg object-contain shadow-[0_0_15px_rgba(59,130,246,0.5)]" />
             ) : (
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center text-white shadow-[0_0_15px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_25px_rgba(168,85,247,0.6)] transition-shadow">
+              <span className="w-8 h-8 rounded-lg bg-[#e10600] flex items-center justify-center text-white shadow-[0_0_15px_rgba(225,6,0,0.45)] transition-shadow">
                 {settings?.siteName ? settings.siteName.charAt(0) : 'N'}
               </span>
             )}
-            <span className="hidden sm:block">{settings?.siteName || 'Nadiya'}</span>
+            <span className="hidden sm:block">{settings?.siteName || 'Nadeesha'}</span>
           </a>
 
           {/* Desktop Nav */}
@@ -95,7 +93,7 @@ export function Navigation({ settings }: { settings?: any }) {
                 {activeSection === link.href.substring(1) && (
                   <motion.div
                     layoutId="activeNavIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-neon-blue shadow-[0_0_8px_rgba(59,130,246,0.8)]"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#e10600] shadow-[0_0_8px_rgba(225,6,0,0.8)]"
                     initial={false}
                     transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   />
@@ -163,7 +161,7 @@ export function Navigation({ settings }: { settings?: any }) {
                       className={twMerge(
                         'flex flex-col items-center gap-2 py-3 px-2 rounded-2xl transition-all',
                         isActive
-                          ? 'bg-neon-blue/15 text-neon-blue'
+                          ? 'bg-[#e10600]/15 text-[#ff2525]'
                           : 'text-white/60 hover:text-white hover:bg-white/5'
                       )}
                     >

@@ -75,10 +75,10 @@ export function IntroSequence({ lines }: { lines?: string[] }) {
             PARTICLE_DATA.map((p) => (
               <motion.span
                 key={p.id}
-                className="absolute bottom-0 w-1 h-1 bg-neon-blue rounded-full"
+                className="absolute bottom-0 w-1 h-1 bg-[#ff2525] rounded-full"
                 style={{
                   left: `${p.left}%`,
-                  boxShadow: '0 0 10px rgba(59,130,246,0.8)',
+                  boxShadow: '0 0 10px rgba(255,37,37,0.8)',
                 }}
                 initial={{ y: 80, opacity: 0 }}
                 animate={{
@@ -128,8 +128,8 @@ export function IntroSequence({ lines }: { lines?: string[] }) {
                   x2="100%"
                   y2="0%"
                 >
-                  <stop offset="0%" stopColor="#3b82f6" />
-                  <stop offset="100%" stopColor="#a855f7" />
+                  <stop offset="0%" stopColor="#E10600" />
+                  <stop offset="100%" stopColor="#690909" />
                 </linearGradient>
               </defs>
             </motion.svg>
@@ -146,7 +146,7 @@ export function IntroSequence({ lines }: { lines?: string[] }) {
                     "font-display tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50 text-center",
                     i === 0 ? "text-xl md:text-2xl font-medium" : 
                     i === 1 ? "text-4xl md:text-6xl font-bold" : 
-                    "text-lg md:text-xl font-light text-neon-blue mt-2"
+                    "text-lg md:text-xl font-light text-[#ff2525] mt-2"
                   )}
                 >
                   {line}
@@ -158,7 +158,7 @@ export function IntroSequence({ lines }: { lines?: string[] }) {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 2.2, duration: 0.9, ease: 'easeInOut' }}
-              className="h-px w-full max-w-[200px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent mt-6"
+              className="h-px w-full max-w-[200px] bg-gradient-to-r from-transparent via-[#e10600] to-transparent mt-6"
             />
           </div>
         </motion.div>

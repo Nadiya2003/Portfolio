@@ -9,15 +9,15 @@ const config: Config = {
     extend: {
       colors: {
         dark: {
-          900: '#05050a',
-          800: '#0a0a0f',
-          700: '#111118',
-          600: '#1a1a24',
+          900: '#050505',
+          800: '#080808',
+          700: '#101010',
+          600: '#171717',
         },
         neon: {
-          blue: '#3b82f6',
-          purple: '#a855f7',
-          cyan: '#22d3ee',
+          blue: '#E10600',
+          purple: '#690909',
+          cyan: '#FF2525',
         },
       },
       fontFamily: {

@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #05050a;
-  --color-surface: #0a0a0f;
-  --color-surface-hover: #111118;
-  --neon-blue: #3b82f6;
-  --neon-purple: #a855f7;
-  --neon-cyan: #22d3ee;
+  --color-bg: #050505;
+  --color-surface: #101010;
+  --color-surface-hover: #171717;
+  --neon-blue: #e10600;
+  --neon-purple: #690909;
+  --neon-cyan: #ff2525;
 }
 
 html {
@@ -31,11 +31,11 @@ body {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1a1a24;
+  background: #292929;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2a2a35;
+  background: #690909;
 }
 
 /* Glassmorphism Utilities */

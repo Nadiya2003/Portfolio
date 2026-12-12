@@ -32,7 +32,7 @@ export const FloatingControls = () => {
       {/* Side Contact Button — hidden on mobile (use nav menu instead) */}
       <motion.button
         onClick={scrollToContact}
-        className="hidden sm:flex fixed right-6 bottom-8 z-50 w-12 h-12 rounded-full bg-[#3b82f6] items-center justify-center text-white shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] transition-all group"
+        className="hidden sm:flex fixed right-6 bottom-8 z-50 w-12 h-12 rounded-full bg-[#e10600] items-center justify-center text-white shadow-[0_0_20px_rgba(225,6,0,0.3)] hover:shadow-[0_0_30px_rgba(225,6,0,0.5)] transition-all group"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
       >
@@ -55,7 +55,7 @@ export const FloatingControls = () => {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
           >
-            <ArrowUp size={22} className="text-[#3b82f6]" />
+            <ArrowUp size={22} className="text-[#ff2525]" />
           </motion.button>
         )}
       </AnimatePresence>

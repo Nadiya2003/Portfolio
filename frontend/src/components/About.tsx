@@ -6,8 +6,13 @@ import { SectionHeading } from './ui/SectionHeading';
 import { GlassCard } from './ui/GlassCard';
 
 export function About({ data }: { data?: any }) {
-  const experiences = data?.experience || [];
-  const education = data?.education || [];
+  const education: any[] = [];
+  const experiences = data?.experience?.length ? data.experience : [
+    { title: 'Creative Designer & Web Developer', company: 'Freelance', startDate: '2024', endDate: 'Present', current: true, description: 'Creating logos, flyers, banners, social media creatives and branding materials while developing modern responsive websites and digital solutions.' },
+    { title: 'Media Director', company: 'Industrial Management Science Students Association (IMSSA)', startDate: '2025', endDate: 'Present', current: true, description: 'Leading digital media strategies, creative campaigns, graphic design and promotional content.' },
+    { title: 'Media Coordinator', company: 'hackX Jr', startDate: '2025', endDate: '2026', description: 'Planning and executing digital marketing campaigns and creating event and social media content.' },
+    { title: 'Digital Media Co-Director', company: 'Rotaract Club of University of Kelaniya', startDate: '2025', endDate: '2026', description: 'Directing digital branding and online communication strategies for club projects and campaigns.' },
+  ];
 
   return (
     <section id="about" className="py-24 relative">
@@ -81,7 +86,7 @@ export function About({ data }: { data?: any }) {
           {/* Right: Content & Timeline */}
           <div className="lg:col-span-7">
             <SectionHeading
-              title={data?.heading || "About Me"}
+              title="About Me"
               subtitle={data?.subHeading || "The Journey"}
               align="left"
               color="purple"
@@ -93,7 +98,9 @@ export function About({ data }: { data?: any }) {
               viewport={{ once: true }}
               className="prose prose-invert prose-lg max-w-none mb-12"
             >
-              <p className="text-white/70 leading-relaxed text-base md:text-lg text-justify">{data?.description}</p>
+              <p className="text-white/70 leading-relaxed text-base md:text-lg text-justify">
+                {data?.description || "I am a passionate creative professional specializing in Web Development, Graphic Design, UI/UX Design, Branding, and Digital Media. With a strong blend of technical expertise and creative thinking, I create visually compelling and functional digital solutions that help businesses and individuals build a strong online presence. My expertise spans website development, user experience design, branding, logo creation, marketing materials, video editing, and digital content creation. I focus on delivering high-quality work that combines aesthetics with usability."}
+              </p>
             </motion.div>
 
             {/* Experience Timeline */}

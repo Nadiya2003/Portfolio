@@ -76,8 +76,8 @@ export function Contact({ settings, hero }: { settings?: any, hero?: any }) {
     setFormState({ ...formState, [e.target.name]: e.target.value });
   };
 
-  const email = settings?.contact?.email || 'hello@example.com';
-  const phone = settings?.contact?.phone || '+1 234 567 890';
+  const email = settings?.contact?.email || 'nadeesha0532@gmail.com';
+  const phone = settings?.contact?.phone || '0768224295';
   const whatsapp = settings?.contact?.whatsapp || phone;
   const mapLink = settings?.contact?.mapUrl || settings?.contact?.mapLink || '';
   const socials = settings?.socials || {};

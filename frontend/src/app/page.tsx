@@ -11,6 +11,8 @@ import { Testimonials } from '@/components/Testimonials';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 import { FloatingControls } from '@/components/FloatingControls';
+import { Statistics } from '@/components/Statistics';
+import { Journey } from '@/components/Journey';
 
 export const dynamic = 'force-dynamic';
 
@@ -102,11 +104,11 @@ export default async function Home() {
       <IntroSequence lines={hero?.introLines} />
       <Navigation settings={settings} />
       <Hero data={hero} />
+      <Statistics data={hero?.stats} />
+      <Journey data={about} />
       <About data={about} />
       <Services data={services} />
       <Portfolio projects={allProjects} />
-      <Skills />
-      <Testimonials data={testimonials} />
       <Contact settings={settings} hero={hero} />
       <Footer settings={settings} hero={hero} />
       <FloatingControls />
